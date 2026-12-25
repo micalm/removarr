@@ -1029,6 +1029,8 @@ def enforce_access():
         return None
     if request.path == "/api/version":
         return None
+    if request.path == "/api/locales" or request.path.startswith("/api/locales/"):
+        return None
     # Always allow static files
     if request.path.startswith("/static/"):
         return None
@@ -1650,7 +1652,7 @@ def setup_test_service():
         else:
             return jsonify({"ok": False, "error": "Unknown service"})
     except requests.exceptions.ConnectionError:
-        return jsonify({"ok": False, "error": "Connexion refusée"})
+        return jsonify({"ok": False, "error": "Connection refused"})
     except requests.exceptions.Timeout:
         return jsonify({"ok": False, "error": "Timeout"})
     except Exception as e:

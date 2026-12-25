@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
@@ -250,6 +250,20 @@
   .test-result.ok { color: var(--green); }
   .test-result.err { color: var(--accent); }
 
+  /* ── Language ── */
+  .lang-row { display: flex; justify-content: flex-end; margin-bottom: 12px; }
+  .lang-row select {
+    background: none;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--text-dim);
+    padding: 4px 8px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    cursor: pointer;
+  }
+  .lang-row option { background: var(--surface); color: var(--text); }
+
   /* ── Navigation ── */
   .wizard-nav {
     display: flex;
@@ -353,7 +367,11 @@
       </svg>
       <span class="wizard-logo-text">Remov<span>arr</span></span>
     </div>
-    <div class="wizard-subtitle">Configuration initiale</div>
+    <div class="wizard-subtitle" data-i18n="setup_subtitle">Initial setup</div>
+  </div>
+
+  <div class="lang-row">
+    <select id="lang-select" aria-label="Language" onchange="changeLang(this.value)"></select>
   </div>
 
   <!-- Steps bar -->
@@ -367,27 +385,27 @@
 
   <!-- Step 1: Account -->
   <div class="step-panel active" id="step-1">
-    <div class="step-title">🔒 Compte administrateur</div>
-    <div class="step-desc">Protège l'accès à Removarr avec un identifiant</div>
+    <div class="step-title" data-i18n="setup_account_title">🔒 Administrator account</div>
+    <div class="step-desc" data-i18n="setup_account_desc">Protect access to Removarr with a login</div>
 
     <div class="setup-card">
       <div class="field">
-        <label>Nom d'utilisateur</label>
+        <label data-i18n="settings_field_user">Username</label>
         <input type="text" id="s-username" value="admin" placeholder="admin" autocomplete="off">
       </div>
       <div class="field">
-        <label>Mot de passe</label>
+        <label data-i18n="settings_field_password">Password</label>
         <div class="secret-wrap">
-          <input type="password" id="s-password" placeholder="8 caractères minimum" autocomplete="new-password">
+          <input type="password" id="s-password" placeholder="8 characters minimum" data-i18n-placeholder="setup_password_placeholder" autocomplete="new-password">
           <button type="button" class="toggle-eye" onclick="toggleEye('s-password', this)">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
           </button>
         </div>
       </div>
       <div class="field">
-        <label>Confirmer le mot de passe</label>
+        <label data-i18n="setup_password_confirm">Confirm password</label>
         <div class="secret-wrap">
-          <input type="password" id="s-password2" placeholder="Confirmer" autocomplete="new-password">
+          <input type="password" id="s-password2" placeholder="Confirm" data-i18n-placeholder="setup_confirm_placeholder" autocomplete="new-password">
           <button type="button" class="toggle-eye" onclick="toggleEye('s-password2', this)">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
           </button>
@@ -398,19 +416,19 @@
 
     <div class="wizard-nav">
       <div></div>
-      <button class="btn-next" onclick="goStep(2)">Suivant →</button>
+      <button class="btn-next" onclick="goStep(2)" data-i18n="setup_next">Next →</button>
     </div>
   </div>
 
   <!-- Step 2: Core services -->
   <div class="step-panel" id="step-2">
-    <div class="step-title">⚡ Services principaux</div>
-    <div class="step-desc">Au moins Radarr ou Sonarr est requis</div>
+    <div class="step-title" data-i18n="setup_core_title">⚡ Core services</div>
+    <div class="step-desc" data-i18n="welcome_one_required">At least Radarr or Sonarr required</div>
 
     <div class="setup-card">
       <div class="setup-card-header">
         <span class="icon">🎬</span> Radarr
-        <span class="badge">optionnel</span>
+        <span class="badge" data-i18n="setup_badge_optional">optional</span>
       </div>
       <div class="field-row">
         <div class="field">
@@ -418,9 +436,9 @@
           <input type="text" id="s-radarr-url" placeholder="http://192.168.0.x:7878">
         </div>
         <div class="field">
-          <label>Clé API</label>
+          <label data-i18n="settings_field_apikey">API Key</label>
           <div class="secret-wrap">
-            <input type="password" id="s-radarr-key" placeholder="Clé API Radarr">
+            <input type="password" id="s-radarr-key" placeholder="Radarr API key" data-i18n-placeholder="setup_radarr_key_placeholder">
             <button type="button" class="toggle-eye" onclick="toggleEye('s-radarr-key', this)">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
             </button>
@@ -428,7 +446,7 @@
         </div>
       </div>
       <div class="test-inline">
-        <button class="test-btn" onclick="testSetup('radarr')">Tester</button>
+        <button class="test-btn" onclick="testSetup('radarr')" data-i18n="btn_test">Test</button>
         <span class="test-result" id="tr-radarr"></span>
       </div>
     </div>
@@ -436,7 +454,7 @@
     <div class="setup-card">
       <div class="setup-card-header">
         <span class="icon">📺</span> Sonarr
-        <span class="badge">optionnel</span>
+        <span class="badge" data-i18n="setup_badge_optional">optional</span>
       </div>
       <div class="field-row">
         <div class="field">
@@ -444,9 +462,9 @@
           <input type="text" id="s-sonarr-url" placeholder="http://192.168.0.x:8989">
         </div>
         <div class="field">
-          <label>Clé API</label>
+          <label data-i18n="settings_field_apikey">API Key</label>
           <div class="secret-wrap">
-            <input type="password" id="s-sonarr-key" placeholder="Clé API Sonarr">
+            <input type="password" id="s-sonarr-key" placeholder="Sonarr API key" data-i18n-placeholder="setup_sonarr_key_placeholder">
             <button type="button" class="toggle-eye" onclick="toggleEye('s-sonarr-key', this)">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
             </button>
@@ -454,7 +472,7 @@
         </div>
       </div>
       <div class="test-inline">
-        <button class="test-btn" onclick="testSetup('sonarr')">Tester</button>
+        <button class="test-btn" onclick="testSetup('sonarr')" data-i18n="btn_test">Test</button>
         <span class="test-result" id="tr-sonarr"></span>
       </div>
     </div>
@@ -462,7 +480,7 @@
     <div class="setup-card">
       <div class="setup-card-header">
         <span class="icon">⚡</span> qBittorrent
-        <span class="badge required">recommandé</span>
+        <span class="badge required" data-i18n="setup_badge_recommended">recommended</span>
       </div>
       <div class="field">
         <label>URL</label>
@@ -470,13 +488,13 @@
       </div>
       <div class="field-row">
         <div class="field">
-          <label>Utilisateur</label>
+          <label data-i18n="settings_field_user">Username</label>
           <input type="text" id="s-qbit-user" value="admin" placeholder="admin">
         </div>
         <div class="field">
-          <label>Mot de passe</label>
+          <label data-i18n="settings_field_password">Password</label>
           <div class="secret-wrap">
-            <input type="password" id="s-qbit-pass" placeholder="Mot de passe">
+            <input type="password" id="s-qbit-pass" placeholder="Password" data-i18n-placeholder="settings_field_password">
             <button type="button" class="toggle-eye" onclick="toggleEye('s-qbit-pass', this)">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
             </button>
@@ -484,52 +502,52 @@
         </div>
       </div>
       <div class="field">
-        <label>Clé API (qBittorrent 5.2+, recommandé)</label>
+        <label data-i18n="setup_qbit_key_label">API key (qBittorrent 5.2+, recommended)</label>
         <div class="secret-wrap">
           <input type="password" id="s-qbit-key" placeholder="qbt_…">
           <button type="button" class="toggle-eye" onclick="toggleEye('s-qbit-key', this)">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
           </button>
         </div>
-        <div class="field-hint">Si renseignée, elle remplace l'utilisateur et le mot de passe. Options → WebUI → API Key.</div>
+        <div class="field-hint" data-i18n="setup_qbit_key_hint">If set, it replaces the username and password. Options → WebUI → API Key.</div>
       </div>
       <div class="test-inline">
-        <button class="test-btn" onclick="testSetup('qbit')">Tester</button>
+        <button class="test-btn" onclick="testSetup('qbit')" data-i18n="btn_test">Test</button>
         <span class="test-result" id="tr-qbit"></span>
       </div>
     </div>
 
     <div class="wizard-nav">
-      <button class="btn-back" onclick="goStep(1)">← Retour</button>
-      <button class="btn-next" id="btn-step2-next" onclick="goStep(3)">Suivant →</button>
+      <button class="btn-back" onclick="goStep(1)" data-i18n="setup_back">← Back</button>
+      <button class="btn-next" id="btn-step2-next" onclick="goStep(3)" data-i18n="setup_next">Next →</button>
     </div>
   </div>
 
   <!-- Step 3: Optional services -->
   <div class="step-panel" id="step-3">
-    <div class="step-title">🎭 Services optionnels</div>
-    <div class="step-desc">Posters, demandes Seerr, historique de lecture</div>
+    <div class="step-title" data-i18n="setup_optional_title">🎭 Optional services</div>
+    <div class="step-desc" data-i18n="setup_optional_desc">Posters, Seerr requests, watch history</div>
 
     <div class="setup-card" style="border-color: rgba(255,68,68,0.4);">
       <div class="setup-card-header">
         <span class="icon">🎭</span> TMDB
-        <span class="badge required">fortement recommandé</span>
+        <span class="badge required" data-i18n="setup_badge_highly_recommended">highly recommended</span>
       </div>
-      <div style="background:var(--accent-dim);border:1px solid rgba(255,68,68,0.3);border-radius:8px;padding:10px 12px;margin-bottom:14px;font-size:11px;font-family:'JetBrains Mono',monospace;color:var(--accent);line-height:1.5">
-        ⚠️ Sans TMDB, aucun poster ne sera affiché — l'interface sera beaucoup moins lisible.
+      <div style="background:var(--accent-dim);border:1px solid rgba(255,68,68,0.3);border-radius:8px;padding:10px 12px;margin-bottom:14px;font-size:11px;font-family:'JetBrains Mono',monospace;color:var(--accent);line-height:1.5" data-i18n="setup_tmdb_warning">
+        ⚠️ Without TMDB no posters are shown, which makes the interface much harder to read.
       </div>
       <div class="field">
-        <label>Clé API / Bearer Token</label>
+        <label data-i18n="settings_field_apikey_bearer">API Key / Bearer Token</label>
         <div class="secret-wrap">
-          <input type="password" id="s-tmdb-key" placeholder="Clé API ou Bearer Token v4">
+          <input type="password" id="s-tmdb-key" placeholder="API key or v4 Bearer Token" data-i18n-placeholder="setup_tmdb_key_placeholder">
           <button type="button" class="toggle-eye" onclick="toggleEye('s-tmdb-key', this)">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
           </button>
         </div>
-        <div class="field-hint">Gratuit → <a href="https://www.themoviedb.org/settings/api" target="_blank" style="color:var(--accent)">themoviedb.org/settings/api</a></div>
+        <div class="field-hint"><span data-i18n="setup_free">Free →</span> <a href="https://www.themoviedb.org/settings/api" target="_blank" style="color:var(--accent)">themoviedb.org/settings/api</a></div>
       </div>
       <div class="test-inline">
-        <button class="test-btn" onclick="testSetup('tmdb')">Tester</button>
+        <button class="test-btn" onclick="testSetup('tmdb')" data-i18n="btn_test">Test</button>
         <span class="test-result" id="tr-tmdb"></span>
       </div>
     </div>
@@ -537,7 +555,7 @@
     <div class="setup-card">
       <div class="setup-card-header">
         <span class="icon">🔭</span> Seerr / Overseerr
-        <span class="badge">demandes</span>
+        <span class="badge" data-i18n="setup_badge_requests">requests</span>
       </div>
       <div class="field-row">
         <div class="field">
@@ -545,9 +563,9 @@
           <input type="text" id="s-seerr-url" placeholder="http://192.168.0.x:5055">
         </div>
         <div class="field">
-          <label>Clé API</label>
+          <label data-i18n="settings_field_apikey">API Key</label>
           <div class="secret-wrap">
-            <input type="password" id="s-seerr-key" placeholder="Clé API Seerr">
+            <input type="password" id="s-seerr-key" placeholder="Seerr API key" data-i18n-placeholder="setup_seerr_key_placeholder">
             <button type="button" class="toggle-eye" onclick="toggleEye('s-seerr-key', this)">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
             </button>
@@ -555,7 +573,7 @@
         </div>
       </div>
       <div class="test-inline">
-        <button class="test-btn" onclick="testSetup('seerr')">Tester</button>
+        <button class="test-btn" onclick="testSetup('seerr')" data-i18n="btn_test">Test</button>
         <span class="test-result" id="tr-seerr"></span>
       </div>
     </div>
@@ -563,7 +581,7 @@
     <div class="setup-card">
       <div class="setup-card-header">
         <span class="icon">📊</span> Tautulli
-        <span class="badge">historique</span>
+        <span class="badge" data-i18n="setup_badge_history">history</span>
       </div>
       <div class="field-row">
         <div class="field">
@@ -571,9 +589,9 @@
           <input type="text" id="s-tautulli-url" placeholder="http://192.168.0.x:8181">
         </div>
         <div class="field">
-          <label>Clé API</label>
+          <label data-i18n="settings_field_apikey">API Key</label>
           <div class="secret-wrap">
-            <input type="password" id="s-tautulli-key" placeholder="Clé API Tautulli">
+            <input type="password" id="s-tautulli-key" placeholder="Tautulli API key" data-i18n-placeholder="setup_tautulli_key_placeholder">
             <button type="button" class="toggle-eye" onclick="toggleEye('s-tautulli-key', this)">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
             </button>
@@ -581,7 +599,7 @@
         </div>
       </div>
       <div class="test-inline">
-        <button class="test-btn" onclick="testSetup('tautulli')">Tester</button>
+        <button class="test-btn" onclick="testSetup('tautulli')" data-i18n="btn_test">Test</button>
         <span class="test-result" id="tr-tautulli"></span>
       </div>
     </div>
@@ -589,7 +607,7 @@
     <div class="setup-card">
       <div class="setup-card-header">
         <span class="icon">🎬</span> Plex
-        <span class="badge">bibliothèques</span>
+        <span class="badge" data-i18n="setup_badge_libraries">libraries</span>
       </div>
       <div class="field-row">
         <div class="field">
@@ -599,16 +617,16 @@
         <div class="field">
           <label>Token</label>
           <div class="secret-wrap">
-            <input type="password" id="s-plex-token" placeholder="Token Plex">
+            <input type="password" id="s-plex-token" placeholder="Plex token" data-i18n-placeholder="setup_plex_token_placeholder">
             <button type="button" class="toggle-eye" onclick="toggleEye('s-plex-token', this)">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
             </button>
           </div>
-          <div class="field-hint">Voir <a href="https://support.plex.tv/articles/204059436-finding-an-authentication-token-x-plex-token/" target="_blank" style="color:var(--accent)">comment trouver votre token</a></div>
+          <div class="field-hint"><span data-i18n="setup_see">See</span> <a href="https://support.plex.tv/articles/204059436-finding-an-authentication-token-x-plex-token/" target="_blank" style="color:var(--accent)" data-i18n="setup_plex_token_link">how to find your token</a></div>
         </div>
       </div>
       <div class="test-inline">
-        <button class="test-btn" onclick="testSetup('plex')">Tester</button>
+        <button class="test-btn" onclick="testSetup('plex')" data-i18n="btn_test">Test</button>
         <span class="test-result" id="tr-plex"></span>
       </div>
     </div>
@@ -616,18 +634,18 @@
     <div class="setup-card">
       <div class="setup-card-header">
         <span class="icon">🪼</span> Jellyfin
-        <span class="badge" style="color:var(--yellow);border-color:rgba(245,197,24,.35)">BETA · non testé</span>
+        <span class="badge" style="color:var(--yellow);border-color:rgba(245,197,24,.35)" data-i18n="setup_beta_badge">BETA · untested</span>
       </div>
-      <div class="field-hint" style="color:var(--yellow);margin-bottom:12px">⚠️ Intégration non testée sur un vrai serveur Jellyfin. Bibliothèques et historique de lecture. Retours bienvenus.</div>
+      <div class="field-hint" style="color:var(--yellow);margin-bottom:12px" data-i18n="setup_jellyfin_warning">⚠️ Not tested against a real Jellyfin server. Libraries and watch history. Feedback welcome.</div>
       <div class="field-row">
         <div class="field">
           <label>URL</label>
           <input type="text" id="s-jellyfin-url" placeholder="http://192.168.0.x:8096">
         </div>
         <div class="field">
-          <label>Clé API</label>
+          <label data-i18n="settings_field_apikey">API Key</label>
           <div class="secret-wrap">
-            <input type="password" id="s-jellyfin-key" placeholder="Tableau de bord → Clés API">
+            <input type="password" id="s-jellyfin-key" placeholder="Dashboard → API Keys" data-i18n-placeholder="setup_jellyfin_key_placeholder">
             <button type="button" class="toggle-eye" onclick="toggleEye('s-jellyfin-key', this)">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
             </button>
@@ -635,15 +653,15 @@
         </div>
       </div>
       <div class="test-inline">
-        <button class="test-btn" onclick="testSetup('jellyfin')">Tester</button>
+        <button class="test-btn" onclick="testSetup('jellyfin')" data-i18n="btn_test">Test</button>
         <span class="test-result" id="tr-jellyfin"></span>
       </div>
     </div>
 
     <div class="wizard-nav">
-      <button class="btn-back" onclick="goStep(2)">← Retour</button>
-      <button class="btn-skip" onclick="finishSetup()" style="margin-right:8px">Passer</button>
-      <button class="btn-next" id="btn-finish" onclick="finishSetup()">🚀 Terminer</button>
+      <button class="btn-back" onclick="goStep(2)" data-i18n="setup_back">← Back</button>
+      <button class="btn-skip" onclick="finishSetup()" style="margin-right:8px" data-i18n="setup_skip">Skip</button>
+      <button class="btn-next" id="btn-finish" onclick="finishSetup()" data-i18n="setup_finish">🚀 Finish</button>
     </div>
   </div>
 </div>
@@ -652,6 +670,60 @@
 
 <script>
 let currentStep = 1;
+
+// ─── i18n ──────────────────────────────────────────────────────
+let _locale = {};
+
+function t(key) {
+  return _locale[key] ?? key;
+}
+
+function applyI18n() {
+  // Untranslated keys keep the English text already in the page
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const value = _locale[el.dataset.i18n];
+    if (value !== undefined) el.textContent = value;
+  });
+  document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+    const value = _locale[el.dataset.i18nPlaceholder];
+    if (value !== undefined) el.placeholder = value;
+  });
+  document.title = 'Removarr — ' + t('setup_subtitle');
+}
+
+async function fetchJson(url) {
+  const r = await fetch(url);
+  if (!r.ok) throw new Error(url + ' returned ' + r.status);
+  return r.json();
+}
+
+async function loadLocale() {
+  const available = await fetchJson('/api/locales');
+  const langs = available.map(l => l.lang);
+  const saved = (() => { try { return localStorage.getItem('removarr_lang'); } catch(e) { return null; } })();
+
+  let lang = saved;
+  if (!lang || lang === 'auto' || !langs.includes(lang)) {
+    const nav = (navigator.language || 'en').split('-')[0].toLowerCase();
+    lang = langs.includes(nav) ? nav : 'en';
+  }
+
+  // English underneath, so a partial community locale never shows raw keys
+  const english = await fetchJson('/api/locales/en');
+  _locale = lang === 'en' ? english : { ...english, ...await fetchJson('/api/locales/' + lang) };
+  document.documentElement.lang = lang;
+
+  const select = document.getElementById('lang-select');
+  select.replaceChildren(...available.map(l => new Option(l.label, l.lang, false, l.lang === lang)));
+  applyI18n();
+}
+
+async function changeLang(lang) {
+  try { localStorage.setItem('removarr_lang', lang); } catch(e) {}
+  // Messages already on screen are in the previous language
+  document.querySelectorAll('.test-result, #pw-match-hint').forEach(el => { el.textContent = ''; });
+  await loadLocale();
+}
 
 function toggleEye(inputId, btn) {
   const input = document.getElementById(inputId);
@@ -668,12 +740,12 @@ function goStep(n) {
       const pw = document.getElementById('s-password').value;
       const pw2 = document.getElementById('s-password2').value;
       if (pw.length < 8) {
-        document.getElementById('pw-match-hint').textContent = '⚠ Mot de passe obligatoire (8 caractères minimum)';
+        document.getElementById('pw-match-hint').textContent = t('setup_password_required');
         document.getElementById('pw-match-hint').style.color = 'var(--accent)';
         return;
       }
       if (pw !== pw2) {
-        document.getElementById('pw-match-hint').textContent = '⚠ Les mots de passe ne correspondent pas';
+        document.getElementById('pw-match-hint').textContent = t('setup_password_mismatch');
         document.getElementById('pw-match-hint').style.color = 'var(--accent)';
         return;
       }
@@ -683,7 +755,7 @@ function goStep(n) {
       const hasRadarr = document.getElementById('s-radarr-url').value && document.getElementById('s-radarr-key').value;
       const hasSonarr = document.getElementById('s-sonarr-url').value && document.getElementById('s-sonarr-key').value;
       if (!hasRadarr && !hasSonarr) {
-        toast('Configure au moins Radarr ou Sonarr', 'err');
+        toast(t('setup_need_arr'), 'err');
         return;
       }
     }
@@ -753,23 +825,24 @@ async function testSetup(service) {
     });
     const d = await r.json();
     if (d.ok) {
-      res.textContent = '✅ Connecté';
+      res.textContent = t('setup_connected');
       res.className = 'test-result ok';
     } else {
-      res.textContent = '❌ ' + (d.error || 'Échec');
+      const error = d.error === 'Connection refused' ? t('setup_connection_refused') : d.error;
+      res.textContent = '❌ ' + (error || t('setup_failed'));
       res.className = 'test-result err';
     }
   } catch(e) {
-    res.textContent = '❌ Erreur réseau';
+    res.textContent = '❌ ' + t('toast_network_error');
     res.className = 'test-result err';
   }
-  btn.textContent = 'Tester'; btn.disabled = false;
+  btn.textContent = t('btn_test'); btn.disabled = false;
 }
 
 async function finishSetup() {
   const btn = document.getElementById('btn-finish');
   btn.disabled = true;
-  btn.textContent = '⏳ Enregistrement…';
+  btn.textContent = t('setup_saving');
 
   const payload = {
     removarr_username: document.getElementById('s-username').value || 'admin',
@@ -801,17 +874,17 @@ async function finishSetup() {
     });
     const d = await r.json();
     if (d.success) {
-      toast('✅ Configuration sauvegardée !', 'ok');
+      toast(t('setup_saved'), 'ok');
       setTimeout(() => { window.location.href = '/'; }, 1000);
     } else {
-      toast(d.error || 'Erreur de sauvegarde', 'err');
+      toast(d.error || t('toast_settings_error'), 'err');
       btn.disabled = false;
-      btn.textContent = '🚀 Terminer';
+      btn.textContent = t('setup_finish');
     }
   } catch(e) {
-    toast('Erreur réseau', 'err');
+    toast(t('toast_network_error'), 'err');
     btn.disabled = false;
-    btn.textContent = '🚀 Terminer';
+    btn.textContent = t('setup_finish');
   }
 }
 
@@ -831,13 +904,15 @@ document.getElementById('s-password2').addEventListener('input', () => {
   const hint = document.getElementById('pw-match-hint');
   if (!pw2) { hint.textContent = ''; return; }
   if (pw === pw2) {
-    hint.textContent = '✅ Mots de passe identiques';
+    hint.textContent = t('setup_password_match');
     hint.style.color = 'var(--green)';
   } else {
-    hint.textContent = '⚠ Les mots de passe ne correspondent pas';
+    hint.textContent = t('setup_password_mismatch');
     hint.style.color = 'var(--accent)';
   }
 });
+
+loadLocale();
 </script>
 </body>
 </html>
